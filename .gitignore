@@ -1,0 +1,7 @@
+.env
+*.sqlite
+*.gpkg
+*.zip
+*.7z
+node_modules/
+data/raw/
