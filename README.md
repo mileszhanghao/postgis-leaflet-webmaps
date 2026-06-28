@@ -1,54 +1,28 @@
 # PostGIS and Leaflet Web Mapping Portfolio
 
-Portfolio notes and project materials from GIS database and programming work focused on spatial databases, QGIS, PostGIS, GeoJSON, and browser-based interactive maps.
+Public-facing spatial database and web mapping work focused on PostgreSQL/PostGIS, spatial SQL, QGIS-to-database workflows, GeoJSON, and Leaflet.
 
-## Project Themes
+## Project Index
 
-- Relational database design for spatial data.
-- SQL and spatial SQL workflows.
-- PostgreSQL/PostGIS table management and geometry creation.
-- Shapefile import/export workflows.
-- Connecting QGIS to PostGIS.
-- Running spatial queries and visualizing spatial data.
-- Building interactive web maps with Leaflet and GeoJSON.
-- Exploring PostGIS-to-web workflows with `pg_tileserv`.
+| Project | Tools | What it shows |
+| --- | --- | --- |
+| [PostGIS spatial queries](projects/postgis-spatial-queries/) | PostgreSQL, PostGIS, SQL, QGIS | Spatial predicates, distance analysis, centroids, buffers, and table joins |
+| [UW campus basic Leaflet map](projects/uw-campus-basic-map/) | Leaflet, OpenStreetMap tiles, JavaScript | Basemap initialization, map center/zoom control, attribution |
+| [U.S. vector layers in Leaflet](projects/us-vector-layers/) | Leaflet, JavaScript, markers, polylines, polygons | Vector styling, popups, dashed lines, hover-friendly markers |
+| [UW comfort zones GeoJSON map](projects/uw-comfort-zones-geojson/) | Leaflet, GeoJSON, interactive polygons | FeatureCollection data, conditional styling, hover interactions, popups |
 
-## Tools
+## Core Skills
 
-- PostgreSQL
-- PostGIS
-- SQL
-- QGIS
-- Leaflet
-- GeoJSON
-- JavaScript
-- pg_tileserv
+- Writing spatial SQL with `ST_DWithin`, `ST_Contains`, `ST_Centroid`, `ST_Distance`, and `ST_AsText`.
+- Joining business attributes to geometry tables through lookup tables.
+- Translating spatial database outputs into QGIS layers and web map concepts.
+- Building browser-based interactive maps with Leaflet and GeoJSON.
+- Styling points, lines, and polygons for readable map interaction.
 
-## Coursework Evidence
+## Local Viewing
 
-This portfolio is based on GIS database and web mapping work from GEOG 465: GIS Database and Programming. Relevant project topics included:
+Each Leaflet project is a standalone HTML file. Open its `index.html` in a browser to view the map. The maps load Leaflet and OpenStreetMap tiles from public CDNs.
 
-- SQL vs. NoSQL database models
-- Relational database design
-- SQL practice labs
-- Geometry creation in SQL
-- Managing tables in PostgreSQL
-- PostGIS workshops
-- QGIS/PostGIS connection
-- Shapefile import/export
-- Spatial queries
-- Leaflet web maps
-- GeoJSON web maps
-- PostGIS-to-Leaflet workflows
-- Web map application report
+## Public-Safety Notes
 
-## Planned Additions
-
-The next revision should add cleaned versions of original submitted work:
-
-- SQL snippets for database design and spatial queries.
-- Screenshots of QGIS/PostGIS workflows.
-- Leaflet or GeoJSON web map source code.
-- A short project report explaining the data, methods, and result.
-
-Course prompts, answer keys, and instructor materials should not be included.
+This repo includes cleaned source files and project explanations. Full PDF packets with prompt-style structure were not published; the SQL and web map work was extracted into portfolio-ready files.

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Set the title that appears on the browser tab. -->
+  <title>My Comfort Zones at UW Seattle</title>
+
+  <!-- Load the Leaflet CSS file so the map and Leaflet controls display correctly. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css"/>
+</head>
+
+<body>
+  <!-- Create the div container where the Leaflet map will appear on the webpage. -->
+  <div id="mapid" style="width: 800px; height: 600px; margin: auto"></div>
+
+  <!-- Load the Leaflet JavaScript library so I can create an interactive web map. -->
+  <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+  <script>
+    // Create a Leaflet map object and connect it to the div with the id "mapid".
+    // The first coordinate is latitude and the second coordinate is longitude.
+    // The number 16 sets the zoom level so the map focuses on the UW Seattle campus.
+    var mymap = L.map('mapid').setView([47.656896, -122.307511], 16);
+
+    // Add an OpenStreetMap basemap layer to provide streets, buildings, and campus context.
+    // The {s}, {z}, {x}, and {y} parts are used by Leaflet to load the correct map tiles.
+    // The addTo(mymap) method displays this tile layer on my Leaflet map.
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mymap);
+
+    // Store my three UW comfort-zone polygons as a GeoJSON FeatureCollection.
+    // Each feature includes properties and geometry information.
+    // The properties store the place name, popup text, and whether the place is indoor.
+    // The geometry stores the polygon coordinates in longitude-latitude order.
+    var myZoneUW = {
+      "type": "FeatureCollection",
+      "features": [
+            {
+                  "type": "Feature",
+                  "properties": {
+                        "Name": "The Quad",
+                        "PopupContents": "A peaceful outdoor space where I can relax between classes.",
+                        "Indoor": "No"
+                  },
+                  "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [
+                              [
+                                    [
+                                          -122.3084972,
+                                          47.6569889
+                                    ],
+                                    [
+                                          -122.3076584,
+                                          47.6564833
+                                    ],
+                                    [
+                                          -122.3059697,
+                                          47.6576728
+                                    ],
+                                    [
+                                          -122.3066982,
+                                          47.6581486
+                                    ],
+                                    [
+                                          -122.3084972,
+                                          47.6569889
+                                    ]
+                              ]
+                        ]
+                  }
+            },
+            {
+                  "type": "Feature",
+                  "properties": {
+                        "PopupContents": "A quiet study space where I can focus on schoolwork.",
+                        "Name": "Suzzallo Library",
+                        "Indoor": "Yes"
+                  },
+                  "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [
+                              [
+                                    [
+                                          -122.3086382,
+                                          47.6562465
+                                    ],
+                                    [
+                                          -122.3085582,
+                                          47.6562331
+                                    ],
+                                    [
+                                          -122.3085056,
+                                          47.656273
+                                    ],
+                                    [
+                                          -122.3084135,
+                                          47.6562641
+                                    ],
+                                    [
+                                          -122.3083871,
+                                          47.6562154
+                                    ],
+                                    [
+                                          -122.3083148,
+                                          47.6562154
+                                    ],
+                                    [
+                                          -122.3083082,
+                                          47.6561888
+                                    ],
+                                    [
+                                          -122.3078801,
+                                          47.6561452
+                                    ],
+                                    [
+                                          -122.3079128,
+                                          47.6560176
+                                    ],
+                                    [
+                                          -122.3073965,
+                                          47.6559471
+                                    ],
+                                    [
+                                          -122.3073573,
+                                          47.6560572
+                                    ],
+                                    [
+                                          -122.3072462,
+                                          47.656044
+                                    ],
+                                    [
+                                          -122.3072593,
+                                          47.6559339
+                                    ],
+                                    [
+                                          -122.3068279,
+                                          47.6558855
+                                    ],
+                                    [
+                                          -122.3067626,
+                                          47.6558943
+                                    ],
+                                    [
+                                          -122.3066841,
+                                          47.6558767
+                                    ],
+                                    [
+                                          -122.3067103,
+                                          47.655727
+                                    ],
+                                    [
+                                          -122.3068143,
+                                          47.6557218
+                                    ],
+                                    [
+                                          -122.3067921,
+                                          47.6556507
+                                    ],
+                                    [
+                                          -122.306553,
+                                          47.6552723
+                                    ],
+                                    [
+                                          -122.3070447,
+                                          47.6551338
+                                    ],
+                                    [
+                                          -122.3072816,
+                                          47.6554574
+                                    ],
+                                    [
+                                          -122.3073671,
+                                          47.6555549
+                                    ],
+                                    [
+                                          -122.3074553,
+                                          47.6555289
+                                    ],
+                                    [
+                                          -122.3079128,
+                                          47.6555862
+                                    ],
+                                    [
+                                          -122.3078997,
+                                          47.6556214
+                                    ],
+                                    [
+                                          -122.307952,
+                                          47.6556214
+                                    ],
+                                    [
+                                          -122.3079912,
+                                          47.6555862
+                                    ],
+                                    [
+                                          -122.3081089,
+                                          47.6555686
+                                    ],
+                                    [
+                                          -122.3080697,
+                                          47.6555201
+                                    ],
+                                    [
+                                          -122.3081611,
+                                          47.6555069
+                                    ],
+                                    [
+                                          -122.3081808,
+                                          47.6555333
+                                    ],
+                                    [
+                                          -122.3086709,
+                                          47.6553793
+                                    ],
+                                    [
+                                          -122.3087363,
+                                          47.6554805
+                                    ],
+                                    [
+                                          -122.3087755,
+                                          47.6555377
+                                    ],
+                                    [
+                                          -122.3087493,
+                                          47.6555598
+                                    ],
+                                    [
+                                          -122.308782,
+                                          47.6555818
+                                    ],
+                                    [
+                                          -122.3086382,
+                                          47.6562465
+                                    ]
+                              ]
+                        ]
+                  }
+            },
+            {
+                  "type": "Feature",
+                  "properties": {
+                        "Indoor": "Yes",
+                        "Name": "Husky Union Building",
+                        "PopupContents": "A comfortable place where I can eat, rest, and meet friends."
+                  },
+                  "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [
+                              [
+                                    [
+                                          -122.3055768,
+                                          47.6556133
+                                    ],
+                                    [
+                                          -122.3055163,
+                                          47.6557305
+                                    ],
+                                    [
+                                          -122.3053877,
+                                          47.655756
+                                    ],
+                                    [
+                                          -122.3053423,
+                                          47.6559395
+                                    ],
+                                    [
+                                          -122.3052515,
+                                          47.6559191
+                                    ],
+                                    [
+                                          -122.3052288,
+                                          47.6559446
+                                    ],
+                                    [
+                                          -122.3051077,
+                                          47.6559344
+                                    ],
+                                    [
+                                          -122.3051228,
+                                          47.6558885
+                                    ],
+                                    [
+                                          -122.3047975,
+                                          47.6558478
+                                    ],
+                                    [
+                                          -122.3048126,
+                                          47.6556745
+                                    ],
+                                    [
+                                          -122.304748,
+                                          47.6556613
+                                    ],
+                                    [
+                                          -122.3047941,
+                                          47.6555194
+                                    ],
+                                    [
+                                          -122.3046362,
+                                          47.655484
+                                    ],
+                                    [
+                                          -122.3045967,
+                                          47.65532
+                                    ],
+                                    [
+                                          -122.3046822,
+                                          47.6552889
+                                    ],
+                                    [
+                                          -122.304748,
+                                          47.6550762
+                                    ],
+                                    [
+                                          -122.305235,
+                                          47.6549033
+                                    ],
+                                    [
+                                          -122.3051034,
+                                          47.6547482
+                                    ],
+                                    [
+                                          -122.3053403,
+                                          47.6546684
+                                    ],
+                                    [
+                                          -122.3055246,
+                                          47.6549343
+                                    ],
+                                    [
+                                          -122.3055706,
+                                          47.6549077
+                                    ],
+                                    [
+                                          -122.3056167,
+                                          47.6549787
+                                    ],
+                                    [
+                                          -122.3055509,
+                                          47.6549875
+                                    ],
+                                    [
+                                          -122.3055443,
+                                          47.6550983
+                                    ],
+                                    [
+                                          -122.3056299,
+                                          47.6551205
+                                    ],
+                                    [
+                                          -122.3054982,
+                                          47.655484
+                                    ],
+                                    [
+                                          -122.3055575,
+                                          47.655484
+                                    ],
+                                    [
+                                          -122.3055768,
+                                          47.6556133
+                                    ]
+                              ]
+                        ]
+                  }
+            }
+      ]
+};
+
+    // Define a style function that will be applied to each GeoJSON feature.
+    // This function checks the "Indoor" property and returns a different style for each type of place.
+    function styleFunction(feature) {
+      // Check whether the current feature represents an indoor place.
+      if (feature.properties.Indoor === "Yes") {
+        // Return this red style for indoor places such as Suzzallo Library and the Husky Union Building.
+        return {
+          // Set the outline color of indoor polygons to red.
+          color: "red",
+
+          // Set the outline thickness of indoor polygons.
+          weight: 2,
+
+          // Set the fill transparency so the basemap is still visible underneath the polygon.
+          fillOpacity: 0.5
+        };
+      }
+
+      // Use this branch when the current feature is not indoor.
+      else {
+        // Return this purple style for outdoor places such as The Quad.
+        return {
+          // Set the outline color of outdoor polygons to purple.
+          color: "purple",
+
+          // Set the outline thickness of outdoor polygons.
+          weight: 2,
+
+          // Set the fill transparency so the basemap is still visible underneath the polygon.
+          fillOpacity: 0.5
+        };
+      }
+    }
+
+    // Define a function that will run once for each GeoJSON feature.
+    // This function adds popups and mouse hover interactions to every polygon.
+    function happenHover(feature, layer) {
+      // Bind a popup to the current polygon.
+      // The popup displays the place name, then adds a line break, then displays the short description.
+      layer.bindPopup(
+        feature.properties.Name + "<br>" + feature.properties.PopupContents,
+        {closeButton: false}
+      );
+
+      // Add a mouseover event to the current polygon.
+      // This event runs when the user's mouse moves onto a polygon.
+      layer.on('mouseover', function(e) {
+        // Open the popup for only the polygon that the mouse is currently hovering over.
+        e.target.openPopup();
+
+        // Change the style of only the hovered polygon.
+        // The event target limits styling to one specific feature instead of all features.
+        e.target.setStyle({
+          // Change the hovered polygon's outline color to blue.
+          color: "blue",
+
+          // Make the hovered polygon's outline thicker so it stands out.
+          weight: 4,
+
+          // Increase the fill opacity while hovering over the polygon.
+          fillOpacity: 0.7
+        });
+      });
+
+      // Add a mouseout event to the current polygon.
+      // This event runs when the user's mouse leaves a polygon.
+      layer.on('mouseout', function(e) {
+        // Close the popup for only the polygon that the mouse just left.
+        e.target.closePopup();
+
+        // Reset only the polygon that the mouse just left back to its original style.
+        // This also uses e.target, so the reset affects one feature instead of all GeoJSON features.
+        geojsonLayer.resetStyle(e.target);
+      });
+    }
+
+    // Create a GeoJSON layer from my GeoJSON data.
+    // The style option tells Leaflet to use styleFunction for polygon colors.
+    // The onEachFeature option tells Leaflet to apply happenHover to every feature.
+    // The addTo(mymap) method displays the GeoJSON polygons on the map.
+    var geojsonLayer = L.geoJSON(myZoneUW, {
+      // Apply the custom style function to each polygon.
+      style: styleFunction,
+
+      // Apply the popup and hover function to each polygon.
+      onEachFeature: happenHover
+    }).addTo(mymap);
+  </script>
+</body>
+</html>

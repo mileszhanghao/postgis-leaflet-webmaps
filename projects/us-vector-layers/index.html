@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>U.S. Vector Data Leaflet Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 24px;
+      background: #f8f8f8;
+      line-height: 1.5;
+    }
+    h1, h2, p { max-width: 1000px; margin-left: auto; margin-right: auto; }
+    h1 { text-align: center; }
+    #mapid {
+      width: 1000px;
+      height: 650px;
+      margin: 20px auto;
+      border: 1px solid #777;
+    }
+    .note {
+      background: white;
+      border-left: 4px solid #444;
+      padding: 10px 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Major U.S. Cities, Routes, and States</h1>
+  <p class="note">This map uses Leaflet vector layers to display two city markers, two major transportation/river polylines, and two simplified state polygons.</p>
+
+  <div id="mapid"></div>
+
+  <h2>Explanation of Leaflet Options Used</h2>
+  <p>For the point markers, I used the marker options <strong>opacity</strong> and <strong>riseOnHover</strong>. Opacity makes the city markers slightly transparent, while riseOnHover brings a marker to the front when the user hovers over it. These options improve readability when several features overlap on the same map.</p>
+  <p>For the polylines, I used the path option <strong>dashArray</strong>. This creates a dashed line pattern, which helps distinguish transportation routes and river routes from normal solid boundary lines. I also included popups so users can click each route to identify it.</p>
+  <p>For the polygons, I used <strong>dashArray</strong> on the polygon borders. This gives the state outlines a different visual texture from the line features. Each state polygon also includes a popup with the state name.</p>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var mymap = L.map('mapid', {
+      center: [39.8283, -98.5795],
+      zoom: 4
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(mymap);
+
+    // Two additional point markers: favorite U.S. cities
+    var seattleMarker = L.marker([47.6062, -122.3321], {
+      title: 'Seattle, Washington',
+      alt: 'Marker for Seattle',
+      opacity: 0.85,
+      riseOnHover: true
+    }).addTo(mymap).bindPopup('<b>Hi from Seattle!</b><br>My favorite city in the Pacific Northwest.');
+
+    var losAngelesMarker = L.marker([34.0522, -118.2437], {
+      title: 'Los Angeles, California',
+      alt: 'Marker for Los Angeles',
+      opacity: 0.85,
+      riseOnHover: true
+    }).addTo(mymap).bindPopup('<b>Hi from Los Angeles!</b><br>A major city on the West Coast.');
+
+    // Two additional polylines: a highway corridor and a major river
+    var interstate5 = L.polyline([
+      [47.6062, -122.3321],
+      [45.5152, -122.6784],
+      [38.5816, -121.4944],
+      [34.0522, -118.2437],
+      [32.7157, -117.1611]
+    ], {
+      color: 'red',
+      weight: 5,
+      opacity: 0.8,
+      dashArray: '10, 8'
+    }).addTo(mymap).bindPopup('<b>Interstate 5 Corridor</b><br>A major north-south highway system on the West Coast.');
+
+    var mississippiRiver = L.polyline([
+      [47.2390, -95.2070],
+      [44.9537, -93.0900],
+      [38.6270, -90.1994],
+      [35.1495, -90.0490],
+      [29.9511, -90.0715]
+    ], {
+      color: 'blue',
+      weight: 5,
+      opacity: 0.75,
+      dashArray: '4, 10'
+    }).addTo(mymap).bindPopup('<b>Mississippi River</b><br>A major river system in the central United States.');
+
+    // Two additional polygons: simplified state boundaries
+    var washingtonState = L.polygon([
+      [49.0024, -124.7631],
+      [49.0024, -116.9156],
+      [45.5435, -116.9156],
+      [45.5435, -124.7631]
+    ], {
+      color: 'green',
+      weight: 3,
+      fillColor: 'lightgreen',
+      fillOpacity: 0.35,
+      dashArray: '6, 6'
+    }).addTo(mymap).bindPopup('<b>Washington State</b>');
+
+    var californiaState = L.polygon([
+      [42.0095, -124.4096],
+      [42.0095, -120.0000],
+      [39.0000, -120.0000],
+      [35.0000, -114.6330],
+      [32.5343, -117.1250],
+      [32.5343, -124.4096]
+    ], {
+      color: 'purple',
+      weight: 3,
+      fillColor: 'plum',
+      fillOpacity: 0.35,
+      dashArray: '6, 6'
+    }).addTo(mymap).bindPopup('<b>California State</b>');
+  </script>
+</body>
+</html>

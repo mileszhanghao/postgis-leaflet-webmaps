@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>UW Seattle Basic Leaflet Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 24px;
+      background: #f8f8f8;
+    }
+    h1, p { text-align: center; }
+    #mapid {
+      width: 900px;
+      height: 600px;
+      margin: auto;
+      border: 1px solid #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>UW Seattle Campus Basic Map</h1>
+  <p>This map is centered on the University of Washington Seattle campus.</p>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <div id="mapid"></div>
+
+  <script>
+    var mymap = L.map('mapid', {
+      center: [47.6553, -122.3035],
+      zoom: 15
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(mymap);
+  </script>
+</body>
+</html>
