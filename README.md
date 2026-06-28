@@ -1,15 +1,15 @@
-# PostGIS and Leaflet Web Mapping Portfolio
+# PostGIS and Leaflet Web Mapping Stack
 
-Public-facing spatial database and web mapping work focused on PostgreSQL/PostGIS, spatial SQL, QGIS-to-database workflows, GeoJSON, and Leaflet.
+Spatial database and web mapping projects showing how location data can move from database queries into browser-ready interactive maps.
 
 ## Project Index
 
-| Project | Tools | What it shows |
+| Project | Product-style focus | Stack |
 | --- | --- | --- |
-| [PostGIS spatial queries](projects/postgis-spatial-queries/) | PostgreSQL, PostGIS, SQL, QGIS | Spatial predicates, distance analysis, centroids, buffers, and table joins |
-| [UW campus basic Leaflet map](projects/uw-campus-basic-map/) | Leaflet, OpenStreetMap tiles, JavaScript | Basemap initialization, map center/zoom control, attribution |
-| [U.S. vector layers in Leaflet](projects/us-vector-layers/) | Leaflet, JavaScript, markers, polylines, polygons | Vector styling, popups, dashed lines, hover-friendly markers |
-| [UW comfort zones GeoJSON map](projects/uw-comfort-zones-geojson/) | Leaflet, GeoJSON, interactive polygons | FeatureCollection data, conditional styling, hover interactions, popups |
+| [PostGIS spatial queries](projects/postgis-spatial-queries/) | Location-services query layer for proximity and containment analysis | PostgreSQL, PostGIS, SQL |
+| [UW campus basic Leaflet map](projects/uw-campus-basic-map/) | Lightweight web map foundation | Leaflet, OpenStreetMap, JavaScript |
+| [U.S. vector layers in Leaflet](projects/us-vector-layers/) | Client-side vector rendering for points, lines, and polygons | Leaflet, JavaScript |
+| [UW comfort zones GeoJSON map](projects/uw-comfort-zones-geojson/) | Interactive polygon map with feature-level styling and hover behavior | Leaflet, GeoJSON |
 
 ## Core Skills
 
@@ -25,4 +25,4 @@ Each Leaflet project is a standalone HTML file. Open its `index.html` in a brows
 
 ## Public-Safety Notes
 
-This repo includes cleaned source files and project explanations. Full PDF packets with prompt-style structure were not published; the SQL and web map work was extracted into portfolio-ready files.
+This repo includes cleaned source files and project explanations. Large private packets are not published; the SQL and web map work is extracted into portfolio-ready files.

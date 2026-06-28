@@ -1,6 +1,6 @@
-# PostGIS Spatial Queries
+# PostGIS Spatial Query Layer
 
-This project shows a spatial database workflow using franchise restaurant point data, lookup tables, King County polygon geometry, and an I-5 line layer.
+This project shows a spatial database workflow using franchise restaurant point data, lookup tables, King County polygon geometry, and an I-5 line layer. It is framed as a location-services query layer for proximity, containment, centroid, and distance analysis.
 
 ## Methods
 
