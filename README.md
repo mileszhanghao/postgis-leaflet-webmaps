@@ -10,6 +10,7 @@ Spatial database and web mapping projects showing how location data can move fro
 | [UW campus basic Leaflet map](projects/uw-campus-basic-map/) | Lightweight web map foundation | Leaflet, OpenStreetMap, JavaScript |
 | [U.S. vector layers in Leaflet](projects/us-vector-layers/) | Client-side vector rendering for points, lines, and polygons | Leaflet, JavaScript |
 | [UW comfort zones GeoJSON map](projects/uw-comfort-zones-geojson/) | Interactive polygon map with feature-level styling and hover behavior | Leaflet, GeoJSON |
+| [Seattle student essentials map](projects/seattle-student-essentials-map/) | Product-style local discovery map for students and visitors | Leaflet, JavaScript, OpenStreetMap |
 
 ## Core Skills
 
@@ -18,6 +19,7 @@ Spatial database and web mapping projects showing how location data can move fro
 - Translating spatial database outputs into QGIS layers and web map concepts.
 - Building browser-based interactive maps with Leaflet and GeoJSON.
 - Styling points, lines, and polygons for readable map interaction.
+- Turning review notes into product requirements, interaction design, and a working prototype.
 
 ## Local Viewing
 

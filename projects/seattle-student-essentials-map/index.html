@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seattle Student Essentials Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQdL5vJiQZ8aF7i8e7uHbX0cZ6x1cJk="
+      crossorigin=""
+    />
+    <style>
+      :root {
+        --ink: #1f2937;
+        --muted: #5f6b7a;
+        --panel: #ffffff;
+        --line: #d7dde5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--ink);
+        background: #eef2f6;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        min-height: 100vh;
+      }
+
+      aside {
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+        padding: 20px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .summary {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .filter-group {
+        display: grid;
+        gap: 10px;
+      }
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+
+      .legend {
+        margin-top: 22px;
+        display: grid;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      #map {
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      .popup-title {
+        margin: 0 0 4px;
+        font-weight: 700;
+      }
+
+      .popup-meta {
+        margin: 0;
+        color: #4b5563;
+        font-size: 12px;
+      }
+
+      @media (max-width: 780px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        #map {
+          min-height: 70vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <aside>
+        <h1>Seattle Student Essentials</h1>
+        <p class="summary">
+          Focused campus-area discovery map for students and visitors around UW and the U-District.
+        </p>
+        <div class="filter-group" id="filters"></div>
+        <div class="legend" id="legend"></div>
+      </aside>
+      <div id="map" aria-label="Interactive map of Seattle student essentials"></div>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script>
+      const categories = {
+        Study: "#2563eb",
+        Food: "#dc2626",
+        Transit: "#059669",
+        Campus: "#7c3aed",
+        Culture: "#d97706",
+        Recreation: "#0891b2"
+      };
+
+      const places = [
+        {
+          name: "Suzzallo Library",
+          category: "Study",
+          lat: 47.6553,
+          lon: -122.3084,
+          note: "Central study anchor on campus."
+        },
+        {
+          name: "The Ave Food Corridor",
+          category: "Food",
+          lat: 47.6609,
+          lon: -122.3131,
+          note: "Dense student food corridor near University Way."
+        },
+        {
+          name: "U District Station",
+          category: "Transit",
+          lat: 47.6603,
+          lon: -122.3149,
+          note: "Light rail access for regional trips."
+        },
+        {
+          name: "UW Station",
+          category: "Transit",
+          lat: 47.6503,
+          lon: -122.3039,
+          note: "Campus-area light rail access near Husky Stadium."
+        },
+        {
+          name: "Husky Union Building",
+          category: "Campus",
+          lat: 47.6551,
+          lon: -122.3053,
+          note: "Campus services, food, and student activity hub."
+        },
+        {
+          name: "Burke Museum",
+          category: "Culture",
+          lat: 47.6601,
+          lon: -122.3116,
+          note: "Museum and cultural destination near campus."
+        },
+        {
+          name: "IMA Sports Field",
+          category: "Recreation",
+          lat: 47.6535,
+          lon: -122.3017,
+          note: "Recreation area near east campus."
+        }
+      ];
+
+      const map = L.map("map", {
+        zoomControl: true,
+        scrollWheelZoom: true
+      }).setView([47.6568, -122.3095], 14);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+
+      const markerLayer = L.layerGroup().addTo(map);
+      const activeCategories = new Set(Object.keys(categories));
+
+      function markerStyle(category) {
+        return {
+          radius: 8,
+          color: "#ffffff",
+          weight: 2,
+          fillColor: categories[category],
+          fillOpacity: 0.9
+        };
+      }
+
+      function renderMarkers() {
+        markerLayer.clearLayers();
+        places
+          .filter((place) => activeCategories.has(place.category))
+          .forEach((place) => {
+            const popup = `
+              <p class="popup-title">${place.name}</p>
+              <p class="popup-meta">${place.category} - ${place.note}</p>
+            `;
+            L.circleMarker([place.lat, place.lon], markerStyle(place.category))
+              .bindPopup(popup)
+              .addTo(markerLayer);
+          });
+      }
+
+      function renderFilters() {
+        const filters = document.getElementById("filters");
+        const legend = document.getElementById("legend");
+        Object.entries(categories).forEach(([category, color]) => {
+          const label = document.createElement("label");
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = true;
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) activeCategories.add(category);
+            else activeCategories.delete(category);
+            renderMarkers();
+          });
+          label.appendChild(checkbox);
+          label.appendChild(document.createTextNode(category));
+          filters.appendChild(label);
+
+          const row = document.createElement("div");
+          row.className = "legend-row";
+          const swatch = document.createElement("span");
+          swatch.className = "swatch";
+          swatch.style.background = color;
+          row.appendChild(swatch);
+          row.appendChild(document.createTextNode(category));
+          legend.appendChild(row);
+        });
+      }
+
+      renderFilters();
+      renderMarkers();
+    </script>
+  </body>
+</html>
